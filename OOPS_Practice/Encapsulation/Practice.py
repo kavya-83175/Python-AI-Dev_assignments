@@ -46,14 +46,14 @@ class Bank:
 # When using @property, the getter and setter must use the same property name
 
     @property
-    def balance(self):
+    def account_balance(self):
         return self.__balance
 
 # The getter gives controlled access without directly exposing the attribute for ordinary use, means can check conditions
 #  before assigning using getters.
 
-    @balance.setter
-    def balance(self,amount):
+    @account_balance.setter
+    def account_balance(self,amount):
         if(amount>=0):
             self.__balance=amount
             return
