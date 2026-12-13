@@ -26,11 +26,11 @@ class Bank:
         
     def transfer(self,receiver,amount):
         if(amount>0 and self.__balance>=amount):
-            self.__balance-=amount
+            self.withdraw(amount)
             if(receiver.deposite(amount)):
                 return True
             else:
-                self.__balance+=amount
+                self.deposite(amount)
                 return False
         else:
             print("Invalid amount")
@@ -39,7 +39,7 @@ class Bank:
     def bio(self):
         print("-------Account Details--------")
         print("Account holder : ",self.name)
-        print("Balance : ",self.balance)
+        print("Balance : ",self.account_balance)
 
 # Python provides @property so we can access a method like an attribute
 # Important: The name after @property and the name before .setter must match.
@@ -72,7 +72,7 @@ B1.transfer(B2,2000)
 B1.withdraw(5000)
 B1.deposite(300)
 # B1.set_balance(2000)
-B1.balance=1000
+B1.account_balance=8000
 B1.bio()
 
 
