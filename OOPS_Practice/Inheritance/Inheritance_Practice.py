@@ -59,6 +59,8 @@ class SavingsAccount(BankAccount):
     interest=0.02
     minimum_balance=1000
     def __init__(self,name,balance):
+        if(balance<self.minimum_balance):
+            raise ValueError(f"Minimum balance should be {self.minimum_balance}")
         super().__init__(name,balance)
 
     def withdraw(self,amount):
@@ -88,13 +90,17 @@ class CurrentAccount(BankAccount):
             return
 
 
-B1=SavingsAccount('Divya',2000)
-# B1.bio()
-B1.cal_interest()
-B1.withdraw(500)
-# B1.bio()
-B2=CurrentAccount('Kavya',3000)
-B2.check_transaction(B1,200)
-B2.bio()
+# B1=SavingsAccount('Divya',2000)
+# # B1.bio()
+# B1.cal_interest()
+# B1.withdraw(500)
+# # B1.bio()
+# B2=CurrentAccount('Kavya',3000)
+# B2.check_transaction(B1,200)
+# B2.bio()
 
+try:
+    dum=SavingsAccount("'dummy'",500)
+except ValueError as e:
+    print(f"Invalid balance : {e}")
 
